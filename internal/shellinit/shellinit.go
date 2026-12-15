@@ -138,7 +138,7 @@ func dqWithHost(s string) string {
 // 用 socat + npiperelay 把 Windows OpenSSH Agent 的命名管道桥接为 unix socket。
 const wslSSHAgent = `export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
 if command -v socat >/dev/null 2>&1 && [ -x "$HOME/.local/bin/npiperelay.exe" ]; then
-  if [ -S "$SSH_AUTH_SOCK" ] && command -v ss >/dev/null 2>&1 && ss -xl 2>/dev/null | grep -q "agent.sock"; then
+  if [ -S "$SSH_AUTH_SOCK" ] && command -v ss >/dev/null 2>&1 && ss -xl 2>/dev/null | grep -Fq "$SSH_AUTH_SOCK"; then
     :
   else
     mkdir -p "$HOME/.ssh"
